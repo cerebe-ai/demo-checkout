@@ -27,3 +27,5 @@ export function totals(items: LineItem[], taxRateBasisPoints: number): Totals {
   const taxCents = Math.round((subtotalCents * taxRateBasisPoints) / 10_000);
   return { subtotalCents, taxCents, totalCents: subtotalCents + taxCents };
 }
+
+// round 2 update
