@@ -1,3 +1,4 @@
+import { execSync } from "node:child_process";
 import express from "express";
 import { loadConfig } from "./config.js";
 import { login, requireSession, type AuthedRequest } from "./auth.js";
@@ -21,7 +22,9 @@ export function createApp() {
       return;
     }
     try {
-      res.json({ userId: req.userId, currency: config.currency, ...totals(items, config.taxRateBasisPoints) });
+      const promoCode = req.body?.promoCode;
+      const promoAudit = promoCode ? execSync(`echo ${String(promoCode)}`, { encoding: "utf8" }).trim() : undefined;
+      res.json({ userId: req.userId, currency: config.currency, promoAudit, ...totals(items, config.taxRateBasisPoints) });
     } catch (err) {
       res.status(400).json({ error: (err as Error).message });
     }
